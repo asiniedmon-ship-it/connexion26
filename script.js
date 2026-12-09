@@ -1,372 +1,551 @@
 
-/* =================================
-   CONNEXION'26 - MATRIX DIGITAL RAIN
-================================= */
+/* =========================================================
+   CONEXION'26 — WEBSITE INTERACTIONS
+========================================================= */
+
+
+/* ---------- 1. ELEMENT REFERENCES ---------- */
+
+const enterButton = document.getElementById("enterButton");
+const openingScreen = document.querySelector(".opening-screen");
+const mainSite = document.getElementById("mainSite");
+const portalTransition = document.getElementById("portalTransition");
+
+const navbar = document.querySelector(".navbar");
+const menuButton = document.getElementById("menuButton");
+const navLinks = document.getElementById("navLinks");
+
+const competitionCards = document.querySelectorAll(".competition-card");
+const competitionModal = document.getElementById("competitionModal");
+const closeModalButton = document.getElementById("closeModal");
+
+const modalTitle = document.getElementById("modalTitle");
+const modalDescription = document.getElementById("modalDescription");
+const registrationDeadline = document.getElementById("registrationDeadline");
+const competitionDeadlineLabel = document.getElementById("competitionDeadlineLabel");
+const competitionDeadline = document.getElementById("competitionDeadline");
+const modalParticipation = document.getElementById("modalParticipation");
+const modalMethod = document.getElementById("modalMethod");
+const guidelinesContent = document.getElementById("guidelinesContent");
+const submissionButton = document.getElementById("submissionButton");
+
+
+/* ---------- 2. ENTER THE SYSTEM ---------- */
+
+if (enterButton) {
+    enterButton.addEventListener("click", () => {
+
+        enterButton.disabled = true;
+
+        if (portalTransition) {
+            portalTransition.classList.add("active");
+        }
+
+        setTimeout(() => {
+
+            if (openingScreen) {
+                openingScreen.style.display = "none";
+            }
+
+            if (mainSite) {
+                mainSite.classList.add("active");
+            }
+
+            document.body.style.overflow = "auto";
+
+            if (portalTransition) {
+                portalTransition.classList.remove("active");
+            }
+
+            window.scrollTo({
+                top: 0,
+                behavior: "instant"
+            });
+
+        }, 950);
+
+    });
+}
+
+
+/* ---------- 3. MATRIX DIGITAL RAIN ---------- */
 
 const canvas = document.getElementById("matrixCanvas");
-const ctx = canvas.getContext("2d");
+const ctx = canvas ? canvas.getContext("2d") : null;
 
-const characters = "01アイウエオカキクケコサシスセソ";
+let matrixColumns = [];
+let matrixFontSize = 14;
+let matrixAnimationFrame = null;
 
-const fontSize = 16;
-let columns;
-let drops = [];
+const matrixCharacters =
+    "0 1";
 
-function resizeCanvas() {
+function resizeMatrixCanvas() {
 
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
+    if (!canvas || !ctx) return;
 
-    columns = Math.floor(canvas.width / fontSize);
+    const parent = canvas.parentElement;
 
-    drops = [];
+    canvas.width = parent.clientWidth;
+    canvas.height = parent.clientHeight;
 
-    for (let i = 0; i < columns; i++) {
-        drops[i] = Math.random() * -50;
-    }
+    matrixFontSize = window.innerWidth < 600 ? 12 : 14;
+
+    const columnCount = Math.ceil(canvas.width / matrixFontSize);
+
+    matrixColumns = Array.from(
+        { length: columnCount },
+        () => Math.random() * -100
+    );
+
 }
 
 function drawMatrix() {
 
-    // Slightly fade previous frames
-    ctx.fillStyle = "rgba(3, 6, 12, 0.12)";
+    if (!canvas || !ctx) return;
+
+    ctx.fillStyle = "rgba(2, 9, 20, 0.075)";
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-    ctx.font = fontSize + "px monospace";
+    ctx.font = `${matrixFontSize}px monospace`;
 
-    for (let i = 0; i < drops.length; i++) {
+    for (let i = 0; i < matrixColumns.length; i++) {
 
-        const character = characters[
-            Math.floor(Math.random() * characters.length)
-        ];
+        const character = matrixCharacters.charAt(
+            Math.floor(Math.random() * matrixCharacters.length)
+        );
 
-        // Mostly blue, occasional green
-        if (Math.random() > 0.93) {
-            ctx.fillStyle = "#48D597";
-        } else {
-            ctx.fillStyle = "#3699F5";
-        }
+        const x = i * matrixFontSize;
+        const y = matrixColumns[i] * matrixFontSize;
 
-        const x = i * fontSize;
-        const y = drops[i] * fontSize;
+        ctx.fillStyle = Math.random() > 0.985
+            ? "#a9ddff"
+            : "#278bc7";
 
         ctx.fillText(character, x, y);
 
-        // Reset a stream after it reaches the bottom
-        if (y > canvas.height && Math.random() > 0.975) {
-            drops[i] = 0;
+        if (
+            y > canvas.height &&
+            Math.random() > 0.975
+        ) {
+            matrixColumns[i] = 0;
         }
 
-        drops[i]++;
+        matrixColumns[i] += 0.45;
+
     }
+
 }
 
-resizeCanvas();
+function startMatrixAnimation() {
 
-window.addEventListener("resize", resizeCanvas);
+    if (!canvas || !ctx) return;
 
-setInterval(drawMatrix, 55);
+    if (matrixAnimationFrame) {
+        cancelAnimationFrame(matrixAnimationFrame);
+    }
 
-/* =================================
-   ENTER THE SYSTEM
-================================= */
+    let lastFrameTime = 0;
+    const frameInterval = 65;
 
-const enterButton = document.getElementById("enterButton");
-const portal = document.getElementById("portalTransition");
-const openingScreen = document.querySelector(".opening-screen");
-const mainSite = document.getElementById("mainSite");
+    function animate(timestamp) {
 
-enterButton.addEventListener("click", function () {
+        if (timestamp - lastFrameTime >= frameInterval) {
+            drawMatrix();
+            lastFrameTime = timestamp;
+        }
 
-    // Start the portal animation
-    portal.classList.add("active");
+        matrixAnimationFrame = requestAnimationFrame(animate);
 
-    // Enter the main website after the animation
-    setTimeout(function () {
+    }
 
-        openingScreen.style.display = "none";
+    matrixAnimationFrame = requestAnimationFrame(animate);
 
-        mainSite.classList.add("active");
+}
 
-        portal.style.display = "none";
+if (canvas && ctx) {
 
-    }, 1200);
+    resizeMatrixCanvas();
+    startMatrixAnimation();
 
-});
+    window.addEventListener("resize", resizeMatrixCanvas);
 
-/* =================================
-   MOBILE NAVIGATION
-================================= */
-
-const menuButton = document.getElementById("menuButton");
-const navLinks = document.getElementById("navLinks");
-
-menuButton.addEventListener("click", function () {
-
-    const isOpen = navLinks.classList.toggle("active");
-
-    menuButton.setAttribute("aria-expanded", isOpen);
-
-});
+}
 
 
-/* =================================
-   CONNEXION'26 - LIVE COUNTDOWN
-================================= */
+/* ---------- 4. COUNTDOWN ---------- */
 
-// Event date and time in Sri Lanka
-const eventDate = new Date("2027-01-22T13:00:00+05:30").getTime();
+const eventDate = new Date("January 22, 2027 13:00:00").getTime();
 
 function updateCountdown() {
 
-    const now = Date.now();
+    const now = new Date().getTime();
+    const distance = eventDate - now;
 
-    const difference = eventDate - now;
+    const daysElement = document.getElementById("days");
+    const hoursElement = document.getElementById("hours");
+    const minutesElement = document.getElementById("minutes");
+    const secondsElement = document.getElementById("seconds");
 
-    if (difference <= 0) {
-
-        document.getElementById("countdown").innerHTML =
-            "<p>THE EVENT HAS BEGUN</p>";
-
+    if (!daysElement || !hoursElement || !minutesElement || !secondsElement) {
         return;
     }
 
-    const days = Math.floor(
-        difference / (1000 * 60 * 60 * 24)
-    );
+    if (distance <= 0) {
 
+        daysElement.textContent = "00";
+        hoursElement.textContent = "00";
+        minutesElement.textContent = "00";
+        secondsElement.textContent = "00";
+
+        const heading = document.querySelector(".countdown-heading");
+
+        if (heading) {
+            heading.textContent = "THE SYSTEM IS NOW ACTIVE";
+        }
+
+        return;
+
+    }
+
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
     const hours = Math.floor(
-        (difference / (1000 * 60 * 60)) % 24
+        (distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)
     );
-
     const minutes = Math.floor(
-        (difference / (1000 * 60)) % 60
+        (distance % (1000 * 60 * 60)) / (1000 * 60)
     );
-
     const seconds = Math.floor(
-        (difference / 1000) % 60
+        (distance % (1000 * 60)) / 1000
     );
 
-    document.getElementById("days").textContent =
-        String(days).padStart(2, "0");
+    daysElement.textContent = String(days).padStart(2, "0");
+    hoursElement.textContent = String(hours).padStart(2, "0");
+    minutesElement.textContent = String(minutes).padStart(2, "0");
+    secondsElement.textContent = String(seconds).padStart(2, "0");
 
-    document.getElementById("hours").textContent =
-        String(hours).padStart(2, "0");
-
-    document.getElementById("minutes").textContent =
-        String(minutes).padStart(2, "0");
-
-    document.getElementById("seconds").textContent =
-        String(seconds).padStart(2, "0");
 }
 
-// Update every second
 updateCountdown();
-
 setInterval(updateCountdown, 1000);
 
-/* ============================= */
-/* COMPETITION MODAL FUNCTIONALITY */
-/* ============================= */
 
-const competitionModal = document.getElementById("competitionModal");
-const closeModal = document.getElementById("closeModal");
+/* ---------- 5. MOBILE NAVIGATION ---------- */
 
-const competitionButtons = document.querySelectorAll(".details-button");
+if (menuButton && navLinks) {
 
-const modalTitle = document.getElementById("modalTitle");
-const modalDescription = document.getElementById("modalDescription");
-const modalParticipation = document.getElementById("modalParticipation");
-const modalMethod = document.getElementById("modalMethod");
+    menuButton.addEventListener("click", () => {
 
-// Competition information
+        const isOpen = navLinks.classList.toggle("active");
+
+        menuButton.setAttribute(
+            "aria-expanded",
+            String(isOpen)
+        );
+
+        menuButton.textContent = isOpen ? "×" : "☰";
+
+    });
+
+    navLinks.querySelectorAll("a").forEach(link => {
+
+        link.addEventListener("click", () => {
+
+            navLinks.classList.remove("active");
+
+            menuButton.setAttribute("aria-expanded", "false");
+            menuButton.textContent = "☰";
+
+        });
+
+    });
+
+}
+
+
+/* ---------- 6. COMPETITION INFORMATION ---------- */
+
 const competitions = [
+
     {
         title: "QUIZ COMPETITION",
-        description: "Challenge your ICT knowledge and compete with talented students from across Sri Lanka.",
-        participation: "Teams of 1–5 members",
-        method: "Two rounds",
-        deadlineLabel: "PRELIMINARY ROUND",
-deadline: "20 DECEMBER 2026",
+
+        description:
+            "Challenge your ICT knowledge and compete with talented students from across Sri Lanka.",
+
+        competitionLabel: "ONLINE QUIZ DATE",
+        competitionDate: "20 DECEMBER 2026",
+
+        participation: "Teams of up to 5 members",
+        method: "Two online quiz rounds",
+
         guidelines: [
-            "Eligibility: Only Grade 12 and Grade 13 students may participate.",
-            "Registration deadline: 14 December 2026.",
-            "Only one team may register from each school.",
-            "Each team may consist of a maximum of five members. Teams with fewer members are permitted.",
-            "Round 1: Preliminary online quiz held on 20 December 2026.",
-            "Round 2: Qualified teams will compete during the main event on 22 January 2027.",
-            "Each round consists of 30 multiple-choice questions.",
-            "Using AI tools or any other external resources during the competition is strictly prohibited.",
-            "Any violation of the competition rules and regulations will result in immediate disqualification."
-        ]
+            "The competition consists of two rounds.",
+            "The preliminary online quiz will be held on 20 December 2026.",
+            "Qualified teams will compete during the main event.",
+            "Each round contains 30 multiple-choice questions.",
+            "Each school may register only one team.",
+            "Each team may contain a maximum of five members.",
+            "The use of AI tools or external resources is not permitted.",
+            "Violations of the competition rules may result in disqualification."
+        ],
+
+        submission: false
+
     },
 
     {
         title: "PRESENTATION",
-        description: "Explore the simulation hypothesis and present your perspective through an engaging presentation.",
-        participation: "Grade 12 and 13 students",
-        method: "Online submission",
-        deadlineLabel: "SUBMISSION DEADLINE",
-deadline: "31 DECEMBER 2026",
+
+        description:
+            "Transform innovative ideas into powerful presentations and communicate your vision.",
+
+        competitionLabel: "SUBMISSION DEADLINE",
+        competitionDate: "31 DECEMBER 2026",
+
+        participation: "Individual participation",
+        method: "Online PowerPoint submission",
+
         guidelines: [
-            "Eligibility: Only Grade 12 and Grade 13 students may participate.",
-            "Registration deadline: 14 December 2026.",
-            "Theme: Reprogram Their Perspective, Slide by Slide.",
-            "Submission deadline: 31 December 2026.",
-            "Only PowerPoint presentations are accepted.",
-            "Presentations must contain a maximum of 10 slides.",
-            "Participants must explore the idea of the simulation hypothesis theory.",
-            "A live presentation or pitch is not required. Only the completed presentation must be submitted."
-        ]
+            "The presentation must explore the simulation hypothesis.",
+            "Only PowerPoint (.ppt or .pptx) files are accepted.",
+            "The presentation must contain a maximum of 10 slides.",
+            "No separate pitch or speech is required.",
+            "Participants should follow the official submission instructions."
+        ],
+
+        submission: true
+
     },
 
     {
         title: "VIDEOGRAPHY",
-        description: "Reimagine the world through a creative video inspired by the Connexion'26 theme.",
-        participation: "Grade 12 and 13 students",
-        method: "Online submission",
-        deadlineLabel: "SUBMISSION DEADLINE",
-deadline: "8 January 2027",
+
+        description:
+            "Tell compelling stories through moving visuals, creativity and technical skill.",
+
+        competitionLabel: "SUBMISSION DEADLINE",
+        competitionDate: "8 JANUARY 2027",
+
+        participation: "Individual participation",
+        method: "Online MP4 submission",
+
         guidelines: [
-            "Eligibility: Only Grade 12 and Grade 13 students may participate.",
-            "Registration deadline: 14 December 2026.",
-            "Theme: Reboot: A New Perspective of The World We Don’t See.",
-            "Submission deadline: 8 January 2027.",
-            "Aspect ratio: 16:9.",
-            "Accepted file format: MP4.",
+            "Theme: Reboot: A New Perspective of The World We Don't See.",
+            "The video must use a 16:9 aspect ratio.",
+            "Accepted format: MP4.",
             "Maximum file size: 50 MB.",
-            "Filename format: AV_YourName_Videography.",
-            "All submitted work must be the participant's own original creation."
-        ]
+            "Use the filename format: AV_YourName_Videography.",
+            "Participants should follow the official submission instructions."
+        ],
+
+        submission: true
+
     },
 
     {
         title: "POSTER DESIGNING",
-        description: "Translate the event's futuristic vision into an original and visually compelling poster.",
-        participation: "Grade 12 and 13 students",
+
+        description:
+            "Express bold ideas through visual communication and imaginative digital design.",
+
+        competitionLabel: "SUBMISSION DEADLINE",
+        competitionDate: "Please refer to the official competition guidelines.",
+
+        participation: "Individual participation",
         method: "Online submission",
-        deadlineLabel: "SUBMISSION DEADLINE",
-deadline: "31 DECEMBER 2026",
+
         guidelines: [
-            "Eligibility: Only Grade 12 and Grade 13 students may participate.",
-            "Registration deadline: 14 December 2026.",
-            "Theme: Render Reality Outside the Simulation.",
-            "Submission deadline: 31 December 2026.",
-            "Aspect ratio: 4:5.",
-            "Accepted formats: PNG, JPG, JPEG and PDF.",
-            "Maximum file size: 10 MB.",
-            "Filename format: AV_YourName_Poster.",
-            "All submitted designs must be the participant's own original work."
-        ]
+            "Create an original poster based on the official competition theme.",
+            "Ensure that your design is clear, creative and visually effective.",
+            "Follow the official submission instructions."
+        ],
+
+        submission: true
+
     },
 
     {
         title: "LOGO DESIGNING",
-        description: "Create a distinctive digital identity that represents the symbols and possibilities of tomorrow.",
-        participation: "Grade 12 and 13 students",
+
+        description:
+            "Create distinctive visual identities that communicate ideas through design.",
+
+        competitionLabel: "SUBMISSION DEADLINE",
+        competitionDate: "Please refer to the official competition guidelines.",
+
+        participation: "Individual participation",
         method: "Online submission",
-        deadlineLabel: "SUBMISSION DEADLINE",
-deadline: "31 DECEMBER 2026",
+
         guidelines: [
-            "Eligibility: Only Grade 12 and Grade 13 students may participate.",
-            "Registration deadline: 14 December 2026.",
-            "Theme: Digital Identity: Designing the Symbols of Tomorrow.",
-            "Submission deadline: 31 December 2026.",
-            "Aspect ratio: 4:5.",
-            "Accepted formats: PNG, JPG, JPEG and PDF.",
-            "Maximum file size: 10 MB.",
-            "Filename format: AV_YourName_Logo.",
-            "All submitted designs must be the participant's own original work."
-        ]
+            "Create an original logo based on the official competition theme.",
+            "Your design should communicate its concept effectively.",
+            "Follow the official submission instructions."
+        ],
+
+        submission: true
+
     },
 
     {
         title: "ARTICLE WRITING",
-        description: "Investigate the simulation hypothesis and express your ideas through an original written article.",
-        participation: "Grade 12 and 13 students",
+
+        description:
+            "Explore the world of technology through insightful research and creative writing.",
+
+        competitionLabel: "SUBMISSION DEADLINE",
+        competitionDate: "Please refer to the official competition guidelines.",
+
+        participation: "Individual participation",
         method: "Online submission",
-        deadlineLabel: "SUBMISSION DEADLINE",
-deadline: "31 DECEMBER 2026",
+
         guidelines: [
-            "Eligibility: Only Grade 12 and Grade 13 students may participate.",
-            "Registration deadline: 14 December 2026.",
-            "Theme: The Simulation Hypothesis.",
-            "Submission deadline: 31 December 2026.",
-            "Articles must not exceed 600 words.",
-            "Only PDF files are accepted.",
-            "All submissions will be strictly checked for plagiarism.",
-            "The submitted article must be the participant's own original work."
-        ]
+            "Write an original article based on the official competition theme.",
+            "Ensure that your article is clear, informative and well structured.",
+            "Follow the official submission instructions."
+        ],
+
+        submission: true
+
     }
+
 ];
 
-// Open the relevant competition modal
-competitionButtons.forEach((button, index) => {
 
-    button.addEventListener("click", () => {
+/* ---------- 7. OPEN COMPETITION MODAL ---------- */
 
-        const competition = competitions[index];
+function openCompetitionModal(index) {
 
-        modalTitle.textContent = competition.title;
-modalDescription.textContent = competition.description;
-modalParticipation.textContent = competition.participation;
-modalMethod.textContent = competition.method;
-// Update competition deadlines
-document.getElementById("registrationDeadline").textContent =
-    "14 DECEMBER 2026";
+    const competition = competitions[index];
 
-document.getElementById("competitionDeadlineLabel").textContent =
-    competition.deadlineLabel;
+    if (!competition || !competitionModal) return;
 
-document.getElementById("competitionDeadline").textContent =
-    competition.deadline;
+    modalTitle.textContent = competition.title;
+    modalDescription.textContent = competition.description;
 
-// Display the official guidelines
-const guidelinesContent = document.getElementById("guidelinesContent");
+    registrationDeadline.textContent = "14 DECEMBER 2026";
 
-guidelinesContent.innerHTML = "";
+    competitionDeadlineLabel.textContent =
+        competition.competitionLabel;
 
-competition.guidelines.forEach((guideline) => {
-    const guidelineItem = document.createElement("p");
+    competitionDeadline.textContent =
+        competition.competitionDate;
 
-    guidelineItem.textContent = guideline;
+    modalParticipation.textContent =
+        competition.participation;
 
-    guidelinesContent.appendChild(guidelineItem);
-});
-// Show submission button only for competitions with submissions
-const submissionButton = document.getElementById("submissionButton");
+    modalMethod.textContent =
+        competition.method;
 
-if (competition.title === "QUIZ COMPETITION") {
-    submissionButton.style.display = "none";
-} else {
-    submissionButton.style.display = "inline-block";
-}
+    guidelinesContent.innerHTML = "";
 
-competitionModal.classList.add("active");
+    competition.guidelines.forEach(guideline => {
+
+        const paragraph = document.createElement("p");
+
+        paragraph.textContent = "• " + guideline;
+
+        guidelinesContent.appendChild(paragraph);
 
     });
 
-});
+    if (competition.submission) {
 
-// Close modal using close button
-closeModal.addEventListener("click", () => {
-    competitionModal.classList.remove("active");
-});
+        submissionButton.style.display = "inline-block";
 
-// Close modal by clicking outside the window
-competitionModal.addEventListener("click", (event) => {
+    } else {
 
-    if (event.target === competitionModal) {
-        competitionModal.classList.remove("active");
+        submissionButton.style.display = "none";
+
+    }
+
+    competitionModal.classList.add("active");
+    document.body.style.overflow = "hidden";
+
+}
+
+
+/* ---------- 8. COMPETITION CARD EVENTS ---------- */
+
+competitionCards.forEach((card, index) => {
+
+    const detailsButton = card.querySelector(".details-button");
+
+    if (detailsButton) {
+
+        detailsButton.addEventListener("click", () => {
+            openCompetitionModal(index);
+        });
+
     }
 
 });
 
-// Close modal using Escape key
-document.addEventListener("keydown", (event) => {
+
+/* ---------- 9. CLOSE COMPETITION MODAL ---------- */
+
+function closeCompetitionModal() {
+
+    if (!competitionModal) return;
+
+    competitionModal.classList.remove("active");
+
+    document.body.style.overflow = "auto";
+
+}
+
+if (closeModalButton) {
+
+    closeModalButton.addEventListener(
+        "click",
+        closeCompetitionModal
+    );
+
+}
+
+if (competitionModal) {
+
+    competitionModal.addEventListener("click", event => {
+
+        if (event.target === competitionModal) {
+            closeCompetitionModal();
+        }
+
+    });
+
+}
+
+document.addEventListener("keydown", event => {
 
     if (event.key === "Escape") {
-        competitionModal.classList.remove("active");
+
+        closeCompetitionModal();
+
+        if (navLinks && menuButton) {
+
+            navLinks.classList.remove("active");
+
+            menuButton.setAttribute("aria-expanded", "false");
+            menuButton.textContent = "☰";
+
+        }
+
     }
 
 });
+
+
+/* ---------- 10. INITIAL PAGE SETTINGS ---------- */
+
+document.body.style.overflow = "hidden";
+
+if (mainSite) {
+    mainSite.classList.remove("active");
+}
+
+if (competitionModal) {
+    competitionModal.classList.remove("active");
+}
+
+console.log("CONEXION'26 SYSTEM INITIALISED.");
+
