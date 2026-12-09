@@ -6,11 +6,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Connexion'26 | AVICTS</title>
+    <title>CONEXION'26 | AVICTS</title>
 
     <meta name="description"
-          content="Connexion'26 - Consciousness is a coded cage.">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+          content="CONEXION'26 - Consciousness is a coded cage.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -22,15 +22,15 @@
 
         <!-- Digital code background -->
         <div class="digital-background">
-    <canvas id="matrixCanvas"></canvas>
-</div>
+            <canvas id="matrixCanvas"></canvas>
+        </div>
 
         <!-- Main content -->
         <div class="opening-content">
 
             <img
-                src="./assets/connexion-logo.png"
-                alt="Connexion'26 Event Logo"
+                src="assets/conexion-logo.png"
+                alt="CONEXION'26 Event Logo"
                 class="event-logo"
             >
 
@@ -50,66 +50,146 @@
 
     </section>
 
-<!-- PORTAL TRANSITION -->
+    <!-- PORTAL TRANSITION -->
 
-<div class="portal-transition" id="portalTransition"></div>
+    <div class="portal-transition" id="portalTransition"></div>
 
-<!-- MAIN WEBSITE -->
+    <!-- MAIN WEBSITE -->
 
+    <main class="main-site" id="mainSite">
 
-<!-- MAIN WEBSITE -->
+        <!-- NAVIGATION BAR -->
 
-<main class="main-site" id="mainSite">
+        <nav class="navbar">
 
-    <!-- NAVIGATION BAR -->
+            <div class="nav-brand">
 
-    <nav class="navbar">
+                <a href="#home" class="nav-logo-link" aria-label="AVICTS Home">
+                    <img
+                        src="./assets/avicts-logo.png"
+                        alt="AVICTS Logo"
+                        class="nav-logo society-logo"
+                    >
+                </a>
 
-        <a href="#home" class="nav-brand">
-            CONNEXION<span>'26</span>
-        </a>
+                <a href="#home" class="nav-logo-link" aria-label="CONEXION'26 Home">
+                    <img
+                        src="assets/conexion-logo.png"
+                        alt="CONEXION'26 Event Logo"
+                        class="nav-logo event-nav-logo"
+                    >
+                </a>
 
-        <div class="nav-links" id="navLinks">
+            </div>
 
-            <a href="#home">HOME</a>
-            <a href="#about">ABOUT</a>
-            <a href="#competitions">COMPETITIONS</a>
-            <a href="#registration">REGISTRATION</a>
-            <a href="#submissions">SUBMISSIONS</a>
-            <a href="#contact">CONTACT</a>
+            <div class="nav-links" id="navLinks">
 
-        </div>
+                <a href="#home">HOME</a>
+                <a href="#about">ABOUT</a>
+                <a href="#competitions">COMPETITIONS</a>
+                <a href="#registration">REGISTRATION</a>
+                <a href="#submissions">SUBMISSIONS</a>
+                <a href="#contact">CONTACT</a>
 
-        <button class="menu-button" id="menuButton"
-                aria-label="Toggle navigation"
-                aria-expanded="false">
-            ☰
-        </button>
+            </div>
 
-    </nav>
+            <button class="menu-button" id="menuButton"
+                    aria-label="Toggle navigation"
+                    aria-expanded="false">
+                ☰
+            </button>
 
-    <!-- TEMPORARY HOME SECTION -->
+        </nav>
+
+        <!-- HOME SECTION -->
 
 
 <section class="home-section" id="home">
 
-    <div class="hero-content">
+    <!-- CINEMATIC PLANET BACKGROUND -->
+    <div class="planet-container">
+        <img
+            src="./assets/conexion-planet.png"
+            alt="A mysterious blue planet representing CONEXION'26"
+            class="hero-planet"
+        >
+    </div>
 
-        <p class="hero-label">AVICTS PRESENTS</p>
+    <!-- ATMOSPHERIC OVERLAY -->
+    <div class="hero-overlay"></div>
 
-        <h1 class="hero-title">
-            CONNEXION<span>'26</span>
-        </h1>
+    <!-- MAIN HERO INTERFACE -->
+    <div class="hero-layout">
 
-        <p class="hero-tagline">
-            CONSCIOUSNESS IS A CODED CAGE
-        </p>
+        <!-- LEFT: EVENT IDENTITY -->
+        <div class="hero-content">
 
-        <div class="hero-divider"></div>
+            <div class="hero-status">
+                <span class="status-indicator"></span>
+                AVICTS // SYSTEM INITIALISED
+            </div>
 
-        <p class="hero-description">
-            AN INTER-SCHOOL ICT EXPERIENCE
-        </p>
+            <p class="hero-label">AN INTER-SCHOOL ICT EXPERIENCE</p>
+
+            <h1 class="hero-title">
+                CONEXION<span>'26</span>
+            </h1>
+
+            <p class="hero-tagline">
+                CONSCIOUSNESS IS A CODED CAGE
+            </p>
+
+            <div class="hero-divider"></div>
+
+            <p class="hero-description">
+                A new reality is waiting to be explored.
+                Challenge what you know. Question what you see.
+                Enter a world where technology meets imagination.
+            </p>
+
+            <a href="#competitions" class="explore-button">
+                EXPLORE THE SYSTEM <span>↗</span>
+            </a>
+
+        </div>
+
+        <!-- RIGHT: PLANET INFORMATION -->
+        <div class="hero-intel">
+
+            <div class="intel-heading">
+                <span>01 / PLANETARY INTERFACE</span>
+                <span>LIVE DATA</span>
+            </div>
+
+            <div class="planet-caption">
+                <span class="caption-line"></span>
+                <div>
+                    <p>UNKNOWN TERRITORY</p>
+                    <h2>BEYOND THE<br>KNOWN REALITY.</h2>
+                </div>
+            </div>
+
+            <div class="intel-coordinates">
+                <div>
+                    <span>MISSION</span>
+                    <strong>CONEXION'26</strong>
+                </div>
+                <div>
+                    <span>CLASSIFICATION</span>
+                    <strong>INTER-SCHOOL</strong>
+                </div>
+                <div>
+                    <span>STATUS</span>
+                    <strong>AWAITING ACTIVATION</strong>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- BOTTOM EVENT DATA BAR -->
+    <div class="hero-bottom-bar">
 
         <div class="event-details">
 
@@ -133,7 +213,7 @@
         <div class="countdown-container">
 
             <p class="countdown-heading">
-                THE SYSTEM ACTIVATES IN
+                SYSTEM ACTIVATION IN
             </p>
 
             <div class="countdown" id="countdown">
@@ -162,388 +242,396 @@
 
         </div>
 
-        <a href="#competitions" class="explore-button">
-            EXPLORE COMPETITIONS →
-        </a>
-
     </div>
 
-</section>
-
-<!-- COMPETITIONS SECTION -->
-<section class="competitions-section" id="competitions">
-
-    <div class="section-heading">
-        <p class="section-label">THE CHALLENGE AWAITS</p>
-        <h2>ENTER THE <span>CHALLENGE</span></h2>
-        <p class="section-description">
-            Six competitions. Six opportunities to challenge your creativity,
-            knowledge and technological vision.
-        </p>
-    </div>
-
-    <div class="competition-grid">
-
-        <!-- Competition 01 -->
-        <div class="competition-card">
-            <span class="competition-number">01</span>
-            <div class="competition-icon">⌘</div>
-            <h3>QUIZ COMPETITION</h3>
-            <p>Test your ICT knowledge, challenge your limits and compete for the ultimate victory.</p>
-            <button class="details-button">VIEW DETAILS ↗</button>
-        </div>
-
-        <!-- Competition 02 -->
-        <div class="competition-card">
-            <span class="competition-number">02</span>
-            <div class="competition-icon">▤</div>
-            <h3>PRESENTATION</h3>
-            <p>Transform innovative ideas into powerful presentations and communicate your vision.</p>
-            <button class="details-button">VIEW DETAILS ↗</button>
-        </div>
-
-        <!-- Competition 03 -->
-        <div class="competition-card">
-            <span class="competition-number">03</span>
-            <div class="competition-icon">▷</div>
-            <h3>VIDEOGRAPHY</h3>
-            <p>Tell compelling stories through moving visuals, creativity and technical skill.</p>
-            <button class="details-button">VIEW DETAILS ↗</button>
-        </div>
-
-        <!-- Competition 04 -->
-        <div class="competition-card">
-            <span class="competition-number">04</span>
-            <div class="competition-icon">▧</div>
-            <h3>POSTER DESIGNING</h3>
-            <p>Express bold ideas through visual communication and imaginative digital design.</p>
-            <button class="details-button">VIEW DETAILS ↗</button>
-        </div>
-
-        <!-- Competition 05 -->
-        <div class="competition-card">
-            <span class="competition-number">05</span>
-            <div class="competition-icon">✳</div>
-            <h3>LOGO DESIGNING</h3>
-            <p>Create distinctive visual identities that communicate ideas through design.</p>
-            <button class="details-button">VIEW DETAILS ↗</button>
-        </div>
-
-        <!-- Competition 06 -->
-        <div class="competition-card">
-            <span class="competition-number">06</span>
-            <div class="competition-icon">⌨</div>
-            <h3>ARTICLE WRITING</h3>
-            <p>Explore the world of technology through insightful research and creative writing.</p>
-            <button class="details-button">VIEW DETAILS ↗</button>
-        </div>
-
-    </div>
-
-</section>
-
-<section class="submission-section" id="submissions">
-
-    <div class="section-heading">
-        <p class="section-label">YOUR WORK. YOUR VISION.</p>
-
-        <h2>SUBMIT YOUR <span>WORK</span></h2>
-
-        <p class="section-description">
-            Have you completed your creation?
-            Submit your work through the official Connexion'26 submission portal.
-        </p>
-    </div>
-
-    <div class="submission-content">
-
-        <div class="submission-icon">↗</div>
-
-        <h3>READY TO SUBMIT?</h3>
-
-        <p>
-            Ensure that your submission follows the official
-            competition guidelines and file requirements.
-        </p>
-
-        <a
-            href="https://forms.gle/yC64wzJpJ4KAKTgm8"
-            target="_blank"
-            class="submission-main-button"
-        >
-            ACCESS SUBMISSION PORTAL ↗
-        </a>
-
-    </div>
-
-</section>
-
-<section class="registration-section" id="registration">
-
-    <div class="section-heading">
-        <p class="section-label">THE FIRST STEP INTO THE SYSTEM</p>
-
-        <h2>CLAIM YOUR <span>PLACE</span></h2>
-
-        <p class="section-description">
-            Ready to challenge your limits?
-            Register for Connexion'26 and become part of an
-            inter-school celebration of innovation and creativity.
-        </p>
-    </div>
-
-    <div class="registration-content">
-
-        <div class="registration-status">
-            REGISTRATION OPEN
-        </div>
-
-        <h3>YOUR JOURNEY STARTS HERE.</h3>
-
-        <p class="registration-eligibility">
-            Open exclusively to Grade 12 and Grade 13 students
-            from schools across Sri Lanka.
-        </p>
-
-        <div class="registration-deadline">
-            <span>REGISTRATION DEADLINE</span>
-            <p>14 DECEMBER 2026</p>
-        </div>
-
-        <a
-            href="https://forms.gle/f2QZVJAiVxePhDn18"
-            target="_blank"
-            class="registration-main-button"
-        >
-            REGISTER NOW ↗
-        </a>
-
-        <p class="registration-note">
-            Please ensure that you complete the registration
-            process before the deadline.
-        </p>
-
+    <div class="hero-index">
+        <span>AVICTS</span>
+        <span>COLOMBO, SRI LANKA</span>
+        <span>2027</span>
     </div>
 
 </section>
 
 
-<!-- COMPETITION DETAILS MODAL -->
-<div class="modal-overlay" id="competitionModal">
+        <!-- COMPETITIONS SECTION -->
 
-    <div class="modal-content">
+        <section class="competitions-section" id="competitions">
 
-        <button class="modal-close" id="closeModal">&times;</button>
+            <div class="section-heading">
+                <p class="section-label">THE CHALLENGE AWAITS</p>
+                <h2>ENTER THE <span>CHALLENGE</span></h2>
+                <p class="section-description">
+                    Six competitions. Six opportunities to challenge your creativity,
+                    knowledge and technological vision.
+                </p>
+            </div>
 
-        <p class="modal-label">CONNEXION'26 / COMPETITION 01</p>
+            <div class="competition-grid">
 
-        <h2 id="modalTitle">QUIZ COMPETITION</h2>
+                <div class="competition-card">
+                    <span class="competition-number">01</span>
+                    <div class="competition-icon">⌘</div>
+                    <h3>QUIZ COMPETITION</h3>
+                    <p>Test your ICT knowledge, challenge your limits and compete for the ultimate victory.</p>
+                    <button class="details-button">VIEW DETAILS ↗</button>
+                </div>
 
-        <div class="modal-divider"></div>
+                <div class="competition-card">
+                    <span class="competition-number">02</span>
+                    <div class="competition-icon">▤</div>
+                    <h3>PRESENTATION</h3>
+                    <p>Transform innovative ideas into powerful presentations and communicate your vision.</p>
+                    <button class="details-button">VIEW DETAILS ↗</button>
+                </div>
 
-        <p id="modalDescription">
-            Challenge your ICT knowledge and compete with talented students
-            from across Sri Lanka.
-        </p>
-<div class="deadline-panel">
+                <div class="competition-card">
+                    <span class="competition-number">03</span>
+                    <div class="competition-icon">▷</div>
+                    <h3>VIDEOGRAPHY</h3>
+                    <p>Tell compelling stories through moving visuals, creativity and technical skill.</p>
+                    <button class="details-button">VIEW DETAILS ↗</button>
+                </div>
 
-    <div class="deadline-item">
-        <span>REGISTRATION DEADLINE</span>
-        <p id="registrationDeadline">14 DECEMBER 2026</p>
-    </div>
+                <div class="competition-card">
+                    <span class="competition-number">04</span>
+                    <div class="competition-icon">▧</div>
+                    <h3>POSTER DESIGNING</h3>
+                    <p>Express bold ideas through visual communication and imaginative digital design.</p>
+                    <button class="details-button">VIEW DETAILS ↗</button>
+                </div>
 
-    <div class="deadline-item">
-        <span id="competitionDeadlineLabel">COMPETITION DATE</span>
-        <p id="competitionDeadline">20 DECEMBER 2026</p>
-    </div>
+                <div class="competition-card">
+                    <span class="competition-number">05</span>
+                    <div class="competition-icon">✳</div>
+                    <h3>LOGO DESIGNING</h3>
+                    <p>Create distinctive visual identities that communicate ideas through design.</p>
+                    <button class="details-button">VIEW DETAILS ↗</button>
+                </div>
 
-</div>
-        <div class="modal-information">
-    <div>
-        <span>PARTICIPATION</span>
-        <p id="modalParticipation">Two rounds</p>
-    </div>
+                <div class="competition-card">
+                    <span class="competition-number">06</span>
+                    <div class="competition-icon">⌨</div>
+                    <h3>ARTICLE WRITING</h3>
+                    <p>Explore the world of technology through insightful research and creative writing.</p>
+                    <button class="details-button">VIEW DETAILS ↗</button>
+                </div>
 
-    <div>
-        <span>SUBMISSION METHOD</span>
-        <p id="modalMethod">Online qualifying round</p>
-    </div>
-</div>
+            </div>
 
-<div class="modal-guidelines" id="modalGuidelines">
-    <p class="guidelines-heading">OFFICIAL GUIDELINES</p>
+        </section>
 
-    <div id="guidelinesContent"></div>
-    <div class="modal-actions">
+        <!-- SUBMISSIONS SECTION -->
 
-    <a
-        href="https://forms.gle/f2QZVJAiVxePhDn18"
-        target="_blank"
-        class="modal-action"
-    >
-        REGISTER NOW ↗
-    </a>
+        <section class="submission-section" id="submissions">
 
-    <a
-        href="https://forms.gle/yC64wzJpJ4KAKTgm8"
-        target="_blank"
-        class="modal-action submission-button"
-        id="submissionButton"
-    >
-        SUBMIT YOUR WORK ↗
-    </a>
+            <div class="section-heading">
+                <p class="section-label">YOUR WORK. YOUR VISION.</p>
 
-</div>
-</div>
+                <h2>SUBMIT YOUR <span>WORK</span></h2>
 
-    </div>
+                <p class="section-description">
+                    Have you completed your creation?
+                    Submit your work through the official CONEXION'26 submission portal.
+                </p>
+            </div>
 
-</div>
+            <div class="submission-content">
 
+                <div class="submission-icon">↗</div>
 
-</main>
+                <h3>READY TO SUBMIT?</h3>
+
+                <p>
+                    Ensure that your submission follows the official
+                    competition guidelines and file requirements.
+                </p>
+
+                <a
+                    href="https://forms.gle/yC64wzJpJ4KAKTgm8"
+                    target="_blank"
+                    class="submission-main-button"
+                >
+                    ACCESS SUBMISSION PORTAL ↗
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- REGISTRATION SECTION -->
+
+        <section class="registration-section" id="registration">
+
+            <div class="section-heading">
+                <p class="section-label">THE FIRST STEP INTO THE SYSTEM</p>
+
+                <h2>CLAIM YOUR <span>PLACE</span></h2>
+
+                <p class="section-description">
+                    Ready to challenge your limits?
+                    Register for CONEXION'26 and become part of an
+                    inter-school celebration of innovation and creativity.
+                </p>
+            </div>
+
+            <div class="registration-content">
+
+                <div class="registration-status">
+                    REGISTRATION OPEN
+                </div>
+
+                <h3>YOUR JOURNEY STARTS HERE.</h3>
+
+                <p class="registration-eligibility">
+                    Open exclusively to Grade 12 and Grade 13 students
+                    from schools across Sri Lanka.
+                </p>
+
+                <div class="registration-deadline">
+                    <span>REGISTRATION DEADLINE</span>
+                    <p>14 DECEMBER 2026</p>
+                </div>
+
+                <a
+                    href="https://forms.gle/f2QZVJAiVxePhDn18"
+                    target="_blank"
+                    class="registration-main-button"
+                >
+                    REGISTER NOW ↗
+                </a>
+
+                <p class="registration-note">
+                    Please ensure that you complete the registration
+                    process before the deadline.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- COMPETITION DETAILS MODAL -->
+
+        <div class="modal-overlay" id="competitionModal">
+
+            <div class="modal-content">
+
+                <button class="modal-close" id="closeModal">&times;</button>
+
+                <p class="modal-label">CONEXION'26 / COMPETITION 01</p>
+
+                <h2 id="modalTitle">QUIZ COMPETITION</h2>
+
+                <div class="modal-divider"></div>
+
+                <p id="modalDescription">
+                    Challenge your ICT knowledge and compete with talented students
+                    from across Sri Lanka.
+                </p>
+
+                <div class="deadline-panel">
+
+                    <div class="deadline-item">
+                        <span>REGISTRATION DEADLINE</span>
+                        <p id="registrationDeadline">14 DECEMBER 2026</p>
+                    </div>
+
+                    <div class="deadline-item">
+                        <span id="competitionDeadlineLabel">COMPETITION DATE</span>
+                        <p id="competitionDeadline">20 DECEMBER 2026</p>
+                    </div>
+
+                </div>
+
+                <div class="modal-information">
+
+                    <div>
+                        <span>PARTICIPATION</span>
+                        <p id="modalParticipation">Two rounds</p>
+                    </div>
+
+                    <div>
+                        <span>SUBMISSION METHOD</span>
+                        <p id="modalMethod">Online qualifying round</p>
+                    </div>
+
+                </div>
+
+                <div class="modal-guidelines" id="modalGuidelines">
+
+                    <p class="guidelines-heading">OFFICIAL GUIDELINES</p>
+
+                    <div id="guidelinesContent"></div>
+
+                    <div class="modal-actions">
+
+                        <a
+                            href="https://forms.gle/f2QZVJAiVxePhDn18"
+                            target="_blank"
+                            class="modal-action"
+                        >
+                            REGISTER NOW ↗
+                        </a>
+
+                        <a
+                            href="https://forms.gle/yC64wzJpJ4KAKTgm8"
+                            target="_blank"
+                            class="modal-action submission-button"
+                            id="submissionButton"
+                        >
+                            SUBMIT YOUR WORK ↗
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- CONTACT SECTION -->
 
 
 <section class="contact-section" id="contact">
 
-  <div class="section-heading">
-    <p class="section-label">ESTABLISH CONNECTION</p>
-    <h2>CONNECT WITH <span>US</span></h2>
-    <p class="section-description">
-      Have questions about Connexion'26?
-      Reach out to the organising team for further information.
-    </p>
-  </div>
+    <div class="section-heading">
+        <p class="section-label">ESTABLISH CONNECTION / 06</p>
+        <h2>CONNECT WITH <span>US</span></h2>
+        <p class="section-description">
+            Have questions about CONEXION'26?
+            Reach out to the organising team for further information.
+        </p>
+    </div>
 
-  <div class="contact-group">
-    <h3 class="contact-group-title">FACULTY & LEADERSHIP</h3>
+    <div class="contact-directory">
 
-    <div class="contact-container">
+        <div class="directory-header">
+            <span>NO.</span>
+            <span>POSITION</span>
+            <span>NAME</span>
+            <span>CONTACT</span>
+        </div>
 
-      <div class="contact-card">
-        <div class="contact-icon">✦</div>
-        <h3>TEACHER IN CHARGE</h3>
-        <p>Mrs. Sandamini Bandara</p>
-        <a href="tel:+94755230385">+94 75 523 0385</a>
-      </div>
+        <div class="directory-row">
+            <span class="directory-number">01</span>
+            <span class="directory-role">TEACHER IN CHARGE</span>
+            <span class="directory-name">Mrs. Sandamini Bandara</span>
+            <a href="tel:+94755230385">+94 75 523 0385 ↗</a>
+        </div>
 
-      <div class="contact-card">
-        <div class="contact-icon">◆</div>
-        <h3>PRESIDENT</h3>
-        <p>Thisali Liyasari</p>
-        <a href="tel:+94766995378">+94 76 699 5378</a>
-      </div>
+        <div class="directory-row">
+            <span class="directory-number">02</span>
+            <span class="directory-role">PRESIDENT</span>
+            <span class="directory-name">Thisali Liyasari</span>
+            <a href="tel:+94766995378">+94 76 699 5378 ↗</a>
+        </div>
 
-      <div class="contact-card">
-        <div class="contact-icon">◇</div>
-        <h3>VICE PRESIDENT</h3>
-        <p>Asini Shashiprabha</p>
-        <a href="tel:+94713103162">+94 71 310 3162</a>
-      </div>
+        <div class="directory-row">
+            <span class="directory-number">03</span>
+            <span class="directory-role">SECRETARY</span>
+            <span class="directory-name">Isuli Kahawatta</span>
+            <a href="tel:+94743429231">+94 74 342 9231 ↗</a>
+        </div>
+
+        <div class="directory-row">
+            <span class="directory-number">04</span>
+            <span class="directory-role">TREASURER</span>
+            <span class="directory-name">Sewmi Devindi</span>
+            <a href="tel:+94715518697">+94 71 551 8697 ↗</a>
+        </div>
+
+        <div class="directory-row">
+            <span class="directory-number">05</span>
+            <span class="directory-role">VICE PRESIDENT</span>
+            <span class="directory-name">Asini Shashiprabha</span>
+            <a href="tel:+94713103162">+94 71 310 3162 ↗</a>
+        </div>
+
+        <div class="directory-row">
+            <span class="directory-number">06</span>
+            <span class="directory-role">VICE SECRETARY</span>
+            <span class="directory-name">Sehasa Risindee</span>
+            <a href="tel:+94707041451">+94 70 704 1451 ↗</a>
+        </div>
+
+        <div class="directory-row">
+            <span class="directory-number">07</span>
+            <span class="directory-role">VICE TREASURER</span>
+            <span class="directory-name">Praveesha Omani</span>
+            <a href="tel:+94755722732">+94 75 572 2732 ↗</a>
+        </div>
+
+        <div class="directory-row">
+            <span class="directory-number">08</span>
+            <span class="directory-role">CHIEF EDITOR</span>
+            <span class="directory-name">Gagani Tharushika</span>
+            <a href="tel:+94754221476">+94 75 422 1476 ↗</a>
+        </div>
+
+        <div class="directory-row">
+            <span class="directory-number">09</span>
+            <span class="directory-role">CHIEF ORGANIZER</span>
+            <span class="directory-name">Yenuli Amasha</span>
+            <a href="tel:+94704555098">+94 70 455 5098 ↗</a>
+        </div>
 
     </div>
-  </div>
-
-  <div class="contact-group">
-    <h3 class="contact-group-title">ORGANISING COMMITTEE</h3>
-
-    <div class="contact-container">
-
-      <div class="contact-card">
-        <div class="contact-icon">⌘</div>
-        <h3>SECRETARY</h3>
-        <p>Isuli Kahawatta</p>
-        <a href="tel:+94743429231">+94 74 342 9231</a>
-      </div>
-
-      <div class="contact-card">
-        <div class="contact-icon">⌘</div>
-        <h3>VICE SECRETARY</h3>
-        <p>Sehasa Risindee</p>
-        <a href="tel:+94707041451">+94 70 704 1451</a>
-      </div>
-
-      <div class="contact-card">
-        <div class="contact-icon">◇</div>
-        <h3>TREASURER</h3>
-        <p>Sewmi Devindi</p>
-        <a href="tel:+94715518697">+94 71 551 8697</a>
-      </div>
-
-      <div class="contact-card">
-        <div class="contact-icon">◇</div>
-        <h3>VICE TREASURER</h3>
-        <p>Praveesha Omani</p>
-        <a href="tel:+94755722732">+94 75 572 2732</a>
-      </div>
-
-      <div class="contact-card">
-        <div class="contact-icon">✧</div>
-        <h3>CHIEF ORGANIZER</h3>
-        <p>Yenuli Amasha</p>
-        <a href="tel:+94704555098">+94 70 455 5098</a>
-      </div>
-
-      <div class="contact-card">
-        <div class="contact-icon">✧</div>
-        <h3>CHIEF EDITOR</h3>
-        <p>Gagani Tharushika</p>
-        <a href="tel:+94754221476">+94 75 422 1476</a>
-      </div>
-
-    </div>
-  </div>
 
 </section>
 
-<footer class="site-footer">
+        <!-- FOOTER -->
 
-  <div class="footer-content">
+        <footer class="site-footer">
 
-    <div class="footer-brand">
-      <h2>CONNEXION<span>'26</span></h2>
-      <p>CONSCIOUSNESS IS A CODED CAGE</p>
-    </div>
+            <div class="footer-content">
 
-    <div class="footer-event">
-      <p>22 JANUARY 2027</p>
-      <p>1:00 PM ONWARDS</p>
-      <p>SCHOOL MAIN HALL</p>
-    </div>
+                <div class="footer-brand">
+                    <h2>CONEXION<span>'26</span></h2>
+                    <p>CONSCIOUSNESS IS A CODED CAGE</p>
+                </div>
 
-    <div class="footer-society">
-      <h3>CONNECT WITH AVICTS</h3>
+                <div class="footer-event">
+                    <p>22 JANUARY 2027</p>
+                    <p>1:00 PM ONWARDS</p>
+                    <p>SCHOOL MAIN HALL</p>
+                </div>
 
+                <div class="footer-society">
 
-<a href="mailto:av.ictsociety@gmail.com">
-  <span class="social-icon">✉</span>
-  av.ictsociety@gmail.com
-</a>
+                    <h3>CONNECT WITH AVICTS</h3>
 
-<a href="https://www.instagram.com/anula_ict_official/"
-   target="_blank" rel="noopener noreferrer">
-  <i class="fa-brands fa-instagram social-icon"></i>
-  Instagram
-</a>
+                    <a href="mailto:av.ictsociety@gmail.com">
+                        <span class="social-icon">✉</span>
+                        av.ictsociety@gmail.com
+                    </a>
 
-<a href="https://www.facebook.com/profile.php?id=100090468488226"
-   target="_blank" rel="noopener noreferrer">
-  <i class="fa-brands fa-facebook social-icon"></i>
-  Facebook
-</a>
+                    <a href="https://www.instagram.com/anula_ict_official/"
+                       target="_blank" rel="noopener noreferrer">
+                        <i class="fa-brands fa-instagram social-icon"></i>
+                        Instagram
+                    </a>
 
-    </div>
+                    <a href="https://www.facebook.com/profile.php?id=100090468488226"
+                       target="_blank" rel="noopener noreferrer">
+                        <i class="fa-brands fa-facebook social-icon"></i>
+                        Facebook
+                    </a>
 
-  </div>
+                </div>
 
-  <div class="footer-divider"></div>
+            </div>
 
-  <div class="footer-bottom">
-    <p>ORGANISED BY THE ICT SOCIETY OF ANULA VIDYALAYA</p>
-    <p>© 2027 CONNEXION'26. ALL RIGHTS RESERVED.</p>
-  </div>
+            <div class="footer-divider"></div>
 
-</footer>
+            <div class="footer-bottom">
+                <p>ORGANISED BY THE ICT SOCIETY OF ANULA VIDYALAYA</p>
+                <p>© 2027 CONEXION'26. ALL RIGHTS RESERVED.</p>
+            </div>
+
+        </footer>
+
+    </main>
+
     <script src="script.js"></script>
 
 </body>
